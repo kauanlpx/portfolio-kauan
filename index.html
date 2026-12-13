@@ -1,227 +1,607 @@
-<!doctype html><html lang="pt-BR" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kauan Lopes | Software e Dados</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='%23C9A227'%3EKL%3C/text%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Kauan Lopes | Software e Dados"><meta property="og:description" content="Portfólio, repositórios, certificados e currículo."><meta property="og:url" content="https://kauantech.netlify.app/"><meta property="og:image" content="https://kauantech.netlify.app/og.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#13233f;--mute:#53627c;--blue:#1d4ed8;--sun:#ffbe0b;--line:#d7deea;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1a30;--card:#16243f;--ink:#eef3fc;--mute:#a9b8d3;--blue:#8fb0ff;--line:#2b3b5c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 'Source Sans 3',sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1;margin:0 0 .5em}h2{font-size:2rem}
-.w{max-width:1040px;margin:auto;padding:0 20px}a{color:var(--blue)}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}nav .w{display:flex;gap:4px;overflow-x:auto}
-nav a{padding:14px 12px;text-decoration:none;color:var(--mute);border-bottom:4px solid transparent;white-space:nowrap;font-weight:600}nav a[aria-current]{color:var(--ink);border-color:var(--sun)}
-section{display:none;padding:48px 0;min-height:70vh}section.on{display:block}
-.hero{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}.hero img{width:100%;border-radius:130px 130px 16px 16px;border-bottom:12px solid var(--sun)}
-h1{font-size:clamp(2.6rem,8vw,4.8rem)}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:8px;border:2px solid var(--ink);text-decoration:none;font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer;margin:0 8px 8px 0}.alt{background:none;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.proj,.cert{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;color:inherit;font:inherit}
-.cert{cursor:pointer}.cert img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:6px}.cert b,.cert span{display:block;margin-top:6px}.cert span,.proj p{color:var(--mute)}
-.row{display:grid;grid-template-columns:240px 1fr;border-top:1px solid var(--line);padding:18px 0}.row p{margin:0}
-dialog{width:min(1100px,95vw);height:90vh;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000a}
-dialog header{display:flex;gap:12px;align-items:center;padding:10px 14px}dialog header b{flex:1}dialog header .btn{margin:0;padding:6px 12px}
-#view{flex:1;overflow:auto}#view iframe{width:100%;height:100%;border:0;background:#fff}#view img{width:100%;height:100%;object-fit:contain}#view pre{white-space:pre-wrap;padding:16px;margin:0}
-iframe.cv{width:100%;height:75vh;border:1px solid var(--line)}
-@media(max-width:700px){.hero,.row{grid-template-columns:1fr}.hero img{max-width:220px;order:-1}}
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kauan Lopes | Desenvolvedor de Software &amp; Dados</title>
+  <meta name="description" content="Portfólio de Kauan Lopes — Desenvolvedor de software com foco em Python, TypeScript, SQL/PostgreSQL, APIs REST, Docker, Kubernetes e engenharia de dados.">
+  <meta name="theme-color" content="#0b0c10">
 
-body{background:radial-gradient(600px at var(--mx,80%) var(--my,0),#ffbe0b2b,transparent 70%),var(--bg)}
-:root[data-t=dark]{--bg:#0e1a30;--card:#16243f;--ink:#eef3fc;--mute:#a9b8d3;--blue:#8fb0ff;--line:#2b3b5c;color-scheme:dark}
-:root[data-t=light]{--bg:#f4f7fb;--card:#fff;--ink:#13233f;--mute:#53627c;--blue:#1d4ed8;--line:#d7deea;color-scheme:light}
-.proj,.cert{transition:transform .15s,box-shadow .15s}.proj:hover,.cert:hover{box-shadow:6px 8px 0 var(--sun)}.btn:active{transform:scale(.93)}
-#play{position:relative;height:250px;margin:32px 0 0;border:2px dashed var(--line);border-radius:20px;overflow:hidden;touch-action:none}
-#play p{margin:10px 16px;color:var(--mute)}
-.st{position:absolute;left:0;top:0;padding:10px 18px;border-radius:99px;background:var(--sun);color:#13233f;font-weight:600;cursor:grab;user-select:none;border:2px solid #13233f}
-#f button{margin:0 6px 14px 0;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}#f button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#13233f}
-.cert[hidden]{display:none}i.c{position:fixed;width:9px;height:14px;top:-20px;z-index:9;pointer-events:none}
-#th{margin-left:auto;background:none;border:0;font-size:1.3rem;cursor:pointer}
-:root,:root[data-t=dark]{--bg:#111111;--card:#222222;--ink:#F5F1E8;--mute:#b9cdc2;--blue:#C9A227;--sun:#C9A227;--line:#C9A227;color-scheme:dark}:root[data-t=light]{--bg:#F5F1E8;--card:#fff;--ink:#111111;--mute:#222222;--blue:#C9A227;--sun:#C9A227;--line:#c5dacd;color-scheme:light}
-body{background:radial-gradient(600px at var(--mx,80%) var(--my,0),#C9A22730,transparent 70%),var(--bg)}
-h2{margin:56px 0 20px;padding-left:14px;border-left:6px solid #C9A227}section>h2:first-child{margin-top:0}
-.eyebrow{color:var(--blue);font-weight:600;margin:0 0 8px}.lead{font-size:1.35rem;max-width:30ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0 0 20px}.tags li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.95rem}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.job{background:var(--card);border:1px solid var(--line);border-top:5px solid #C9A227;border-radius:12px;padding:20px}.job small,.job b{color:var(--blue)}.job h3{margin:6px 0}.job ul{padding-left:18px;margin-bottom:0}
-.btn{background:#C9A227;border-color:#C9A227;color:#F5F1E8}.btn.alt{background:none;color:var(--ink)}
-.st,#f button[aria-pressed=true]{background:#C9A227;color:#111111;border-color:#111111}.hero img{border-bottom-color:#C9A227}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kauan Lopes | Software e Dados">
+  <meta property="og:description" content="Portfólio, arquitetura 3D interativa, repositórios do GitHub, certificados e currículo de Kauan Lopes.">
+  <meta property="og:url" content="https://kauantech.netlify.app/">
+  <meta property="og:image" content="https://kauantech.netlify.app/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-.w{max-width:1500px;padding:0 clamp(16px,4vw,56px)}
-.hero{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:clamp(24px,5vw,80px)}.hero img{max-width:420px;justify-self:end}.lead{max-width:40ch}
-h1{font-size:clamp(2.8rem,7vw,6rem)}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.jobs{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
-#play{height:300px}
-@media(max-width:700px){body{font-size:17px}section{padding:28px 0}
-.hero{grid-template-columns:1fr}.hero img{justify-self:center;max-width:210px}
-nav .w{padding:0 8px}nav a{padding:12px 8px;font-size:.95rem}
-.btn{display:block;width:100%;text-align:center;margin:0 0 10px}
-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}dialog header{flex-wrap:wrap}dialog header .btn{width:auto}
-iframe.cv{display:none}#play{height:340px}.st{padding:7px 12px;font-size:.9rem}}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='800' text-anchor='middle' fill='%23e7c65a'%3EKL%3C/text%3E%3C/svg%3E">
 
-.hero img{border-radius:28px;border:0;box-shadow:14px 18px 0 #C9A227,0 30px 60px #0008;transition:transform .15s}
-h1{text-shadow:1px 1px 0 #C9A227,2px 2px 0 #C9A227,3px 3px 0 #C9A227,4px 4px 0 #222222,6px 8px 18px #0006}
-.job,.code{box-shadow:0 8px 0 #C9A22755,0 22px 40px #0005;transition:transform .15s}
-.stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;margin-top:56px;align-items:center}
-.code{background:#111111;color:#F5F1E8;border:1px solid #C9A227;border-radius:16px;overflow:hidden;min-width:0}
-.bar{display:flex;gap:6px;padding:10px;background:#222222;flex-wrap:wrap}.bar button{background:none;color:#F5F1E8;border:1px solid #C9A227;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.95rem}.bar button[aria-pressed=true]{background:#C9A227}.bar #run{margin-left:auto;background:#C9A227;color:#111111}
-.code pre{margin:0;padding:16px;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap}#src{min-height:170px}#out{min-height:110px;border-top:1px dashed #C9A227;color:#C9A227}
-#globe{position:relative;height:420px;cursor:grab;touch-action:pan-y;user-select:none}
-.orb{position:absolute;left:50%;top:50%;width:84px;height:84px;border-radius:50%;background:#F5F1E8;color:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;box-shadow:inset -8px -10px 18px #C9A22755,0 10px 20px #0006}.orb img{width:36px;height:36px}
-@media(max-width:700px){#globe{height:340px}.orb{width:68px;height:68px}.orb img{width:28px;height:28px}.code pre{font-size:12.5px}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
-html{scroll-behavior:smooth}.w{max-width:none}main section,section.on{display:block;min-height:0;padding:56px 0;scroll-margin-top:56px}
-#sobre{padding-top:40px}#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:#C9A227;transform-origin:0 0;transform:scaleX(0);z-index:9}
-nav{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 80%,transparent)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}.stats div{background:linear-gradient(135deg,var(--card),transparent);border:1px solid var(--line);border-radius:16px;padding:20px}.stats b{display:block;font:800 3rem 'Bricolage Grotesque',sans-serif;color:var(--blue)}
-.marq{overflow:hidden;margin:32px calc(-1*clamp(16px,4vw,56px)) 0;background:#C9A227;color:#F5F1E8;transform:rotate(-1.2deg)}.marq div{display:flex;width:max-content;animation:run 30s linear infinite}.marq span{padding:12px 28px;font:800 1.4rem 'Bricolage Grotesque',sans-serif;white-space:nowrap}.marq span:after{content:"◆";margin-left:56px;color:#111111}@keyframes run{to{transform:translateX(-50%)}}
-.proj,.cert,.job{background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--card) 60%,var(--bg)))}
-.cvbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
-.scene{perspective:1400px;display:flex;justify-content:center;padding:30px 0;cursor:grab;touch-action:pan-y}
-#sheet{position:relative;width:min(440px,80%);aspect-ratio:210/297;transform-style:preserve-3d}
-#sheet>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:8px}
-#sheet img{background:#fff;box-shadow:0 30px 60px #0009;transform:translateZ(3px)}
-.back{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#C9A227,#111111);color:#F5F1E8;font:800 6rem 'Bricolage Grotesque',sans-serif;transform:rotateY(180deg) translateZ(3px)}.back small{font-size:1.2rem}
-.pre{opacity:0}
-@media(min-width:1000px){main section:not(#sobre){display:grid;grid-template-columns:minmax(220px,18%) minmax(0,1fr);column-gap:40px;align-content:start}section:not(#sobre)>h2{grid-column:1;grid-row:1/span 4;position:sticky;top:90px;align-self:start;font-size:2.4rem;overflow-wrap:anywhere}section:not(#sobre)>:not(h2){grid-column:2}}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.cvbox{grid-template-columns:1fr}main section{padding:36px 0}}
-@media(prefers-reduced-motion:reduce){.marq div{animation:none}html{scroll-behavior:auto}}
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 
-:root,:root[data-t=dark]{--bg:#111111;--card:#222222;--ink:#F5F1E8;--mute:#E5D6A3;--blue:#C9A227;--sun:#C9A227;--line:#3a3a3a}
-:root[data-t=light]{--bg:#F5F1E8;--card:#fff;--ink:#111111;--mute:#222222;--blue:#222222;--sun:#C9A227;--line:#E5D6A3}
-body{background:var(--bg)}.w{max-width:1200px;margin:auto}
-main section{padding:72px 0;border-bottom:1px solid var(--line)}
-main section:not(#sobre){display:block}
-main section>h2,main section:not(#sobre)>h2{position:static;font-size:2.2rem;margin:0 0 4px;padding:0;border:0}
-main section>h2:after{content:"";display:block;width:56px;height:3px;background:#C9A227;margin-top:10px}
-.sub{color:var(--mute);margin:8px 0 28px}#sobre>h2{margin-top:64px}
-h1{text-shadow:none}.hero img{box-shadow:0 0 0 2px #C9A227,0 24px 50px #0007}
-.proj,.cert,.job,.stats div{background:var(--card);box-shadow:none;border:1px solid var(--line);border-radius:12px}.job{border-top:3px solid #C9A227}
-.proj:hover,.cert:hover{box-shadow:none;border-color:#C9A227}
-.stats{margin-top:40px}.stats b{font-size:2.2rem}
-#competencias .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.stage{margin-top:32px}
-.btn,.bar button[aria-pressed=true],.bar #run{background:#C9A227;border-color:#C9A227;color:#111111}.btn.alt{background:none;color:var(--ink)}
-.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
-label{display:block;margin-bottom:14px;font-weight:600}input,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
-.links{display:grid;gap:12px}.links a{text-decoration:none;color:var(--ink);overflow-wrap:anywhere}.links b{display:block;color:var(--blue)}
-footer{text-align:center;padding:28px 0;color:var(--mute)}
-@media(max-width:700px){.contact{grid-template-columns:1fr}main section{padding:44px 0}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kauan Lopes dos Santos",
+    "jobTitle": "Desenvolvedor de Software",
+    "url": "https://kauantech.netlify.app/",
+    "sameAs": [
+      "https://github.com/kauanlpx",
+      "https://www.linkedin.com/in/kauan-lopes-922348354/"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Salvador",
+      "addressRegion": "BA",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
 
-.badge{display:inline-block;border:1px solid #C9A227;border-radius:99px;padding:5px 14px;color:var(--blue);font-weight:600}
-.about{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}.four{display:grid;grid-template-columns:1fr 1fr;gap:12px}.four h3,.four p{margin:0 0 6px}
-footer{text-align:left;border-top:3px solid #C9A227;padding:48px 0 20px}.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
-footer nav{position:static;background:none;border:0;backdrop-filter:none}footer .foot a{display:block;padding:3px 0;border:0;color:var(--mute);text-decoration:none;overflow-wrap:anywhere}footer .foot a:hover{color:var(--blue)}footer .foot>*>b{display:block;margin-bottom:8px}.logo{font:800 1.6rem 'Bricolage Grotesque',sans-serif;color:var(--blue)}
-.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:.95rem}
-@media(max-width:800px){.about,.foot{grid-template-columns:1fr}}@media(max-width:480px){.four{grid-template-columns:1fr}}
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/scene3d.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="bg-3d" aria-hidden="true"></canvas>
 
-.w,footer{max-width:1600px}
-#globe{height:520px;cursor:grab}#globe>img{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(340px,70%);z-index:2;border-radius:28px;box-shadow:0 0 0 2px #C9A227,0 30px 60px #000a;justify-self:auto;max-width:none;order:0}
-.hero{grid-template-columns:1fr 1fr}.stage{display:block;margin-top:24px}
-main section>header .sub{margin-bottom:24px}.body>:first-child{margin-top:0}
-@media(min-width:1000px){main section:not(#sobre){display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px}}
-#repositorios h2{font-size:2.8rem;color:var(--blue)}#repos .proj{padding:24px;border-left:4px solid #C9A227}
-@media(max-width:800px){.hero{grid-template-columns:1fr}#globe{height:400px;order:-1}#globe>img{width:220px}}
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#sobre">
+        <span class="brand-mark" aria-hidden="true">KL</span>
+        <span>Kauan Lopes</span>
+      </a>
 
-/* largura igual dos dois lados */
-main section,main section:not(#sobre){display:block}
-/* mesmo destaque dos repositórios */
-#sobre,#experiencia,#repositorios,#certificados{background:#C9A22726;box-shadow:0 0 0 100vmax #C9A22726;clip-path:inset(0 -100vmax);padding-left:28px;padding-right:28px}
-#experiencia>header h2,#certificados>header h2,#repositorios>header h2{font-size:2.8rem;color:var(--blue)}
-#sobre h1{color:var(--blue)}
-#experiencia .job,#certificados .cert,#repos .proj,#sobre .stats>div{border:1px solid var(--line);border-left:4px solid #C9A227;padding:24px}
-@media(max-width:700px){#sobre,#experiencia,#repositorios,#certificados{padding-left:14px;padding-right:14px}#experiencia .job,#certificados .cert,#sobre .stats>div{padding:16px}}
-.about{grid-template-columns:1fr}.about>div:first-child{columns:2 420px;column-gap:40px}.about p{margin-top:0}.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-#certificados:not(.all) .cert:nth-child(n+7){display:none}#certificados .body>.btn{margin-top:20px}#certificados .body>.btn[hidden]{display:none}
-</style></head><body>
-<div id="bar"></div><nav><div class="w"><a href="#sobre">Início</a><a href="#perfil">Sobre</a><a href="#experiencia">Experiência</a><a href="#repositorios">Repositórios</a><a href="#competencias">Competências</a><a href="#certificados">Certificados</a><a href="#curriculo">Currículo</a><a href="#contato">Contato</a></div></nav>
-<main class="w">
-<section id="sobre"><div class="hero"><div><p class="badge">Disponível para oportunidades: júnior e estágio</p><p class="eyebrow">Desenvolvedor de software · Salvador, BA</p><h1>Kauan Lopes</h1><p class="lead">Movido pela resolução de problemas, busco desenvolver soluções que simplifiquem processos, automatizem tarefas e transformem ideias em tecnologia.</p><ul class="tags"><li>Cursando ADS na UNIFACS</li><li>Docker e Kubernetes</li><li>Grafana e Prometheus</li><li>PostgreSQL e Kafka</li></ul><a class="btn" href="#repositorios">Ver repositórios</a><a class="btn alt" href="curriculo-kauan-lopes.pdf" download>Baixar currículo</a></div><div id="globe" aria-label="Foto com tecnologias em 3D: arraste para girar"><img src="foto.jpg" alt="Foto de Kauan Lopes" draggable="false"></div></div><div class="stats"><div><b data-n="3" data-s="+">3+</b>anos em TI</div><div><b data-n="12" data-s="+">12+</b>certificados e cursos</div><div><b id="nr">…</b>repositórios no GitHub</div><div><b>SQL</b>foco em banco de dados: PostgreSQL e modelagem</div></div></section><section id="perfil"><header><h2>Sobre mim</h2><p class="sub">Minha trajetória e o que me motiva.</p></header><div class="body"><div class="about"><div><p>Desenvolvedor de software em formação em Análise e Desenvolvimento de Sistemas, com foco em desenvolvimento e integração de soluções com Python e TypeScript. Tenho conhecimentos em SQL e PostgreSQL (modelagem, consultas, relacionamentos e CRUD), experiência com APIs REST, JSON e Git, e base em redes, servidores e sistemas operacionais.</p><p>Atualmente, me aprofundo em Docker, Kubernetes, Grafana e Prometheus. Destaco-me pela comunicação, pelo bom relacionamento interpessoal e pela capacidade de adaptação, e sou movido por desafios técnicos.</p><p><b>Salvador, Bahia</b> · Presencial, híbrido ou remoto</p></div><div class="four"><article class="proj"><h3>Desenvolvimento backend</h3><p>Lógica, orientação a objetos, Clean Code e boas práticas.</p></article><article class="proj"><h3>APIs e integrações</h3><p>Criação e consumo de APIs REST, JSON e testes com Postman.</p></article><article class="proj"><h3>Automação e containers</h3><p>Ambientes Docker padronizados e fluxos com N8N.</p></article><article class="proj"><h3>Infraestrutura e redes</h3><p>Topologia, conectividade, servidores e suporte técnico.</p></article></div></div></div></section><section id="experiencia"><header><h2>Experiência</h2><p class="sub">Onde já trabalhei.</p></header><div class="body"><div class="jobs"><article class="job"><small>jan 2025 a fev 2026 · 1 ano e 2 meses</small><h3>Assistente de desenvolvimento de software</h3><b>Mondelēz International · Meio período</b><ul><li>Scripts em Python para automação de rotinas e tratamento de dados</li><li>Fluxos de integração com N8N e APIs REST</li><li>Ambientes conteinerizados com Docker</li><li>Git e GitHub: branches, colaboração e documentação técnica</li></ul><ul class="tags"><li>Python</li><li>Docker</li><li>N8N</li><li>Git</li><li>APIs REST</li></ul></article><article class="job"><small>jan 2021 a abr 2023 · 2 anos e 4 meses</small><h3>Auxiliar de TI e suporte empresarial</h3><b>Oi · Atendimento empresarial · Tempo integral</b><ul><li>Diagnóstico de incidentes de rede, conectividade e sistemas</li><li>Troubleshooting de equipamentos e infraestrutura corporativa</li><li>Gestão de chamados e SLA em Help Desk/ITSM</li><li>Comunicação consultiva com clientes empresariais</li></ul><ul class="tags"><li>Redes</li><li>Suporte técnico</li><li>Help Desk</li><li>SLA</li></ul></article></div></div></section><section id="formacao"><header><h2>Formação e voluntariado</h2><p class="sub">Estudos e atuação na comunidade.</p></header><div class="body"><div class="jobs"><article class="job"><small>Em andamento</small><h3>Análise e Desenvolvimento de Sistemas</h3><b>UNIFACS · Universidade Salvador</b><ul><li>Estruturas de dados, POO com Python</li><li>Modelagem de bancos relacionais, engenharia e arquitetura de software</li></ul><ul class="tags"><li>Python</li><li>SQL</li><li>Algoritmos</li></ul></article><article class="job"><small>Voluntariado</small><h3>Grêmio Estudantil: Ciência e Tecnologia</h3><b>Colégio Estadual Santa Cruz</b><ul><li>Organização de eventos acadêmicos e apoio no uso de ferramentas digitais</li><li>Incentivo à inovação, liderança e colaboração</li></ul><ul class="tags"><li>Liderança</li><li>Comunicação</li><li>Inovação</li></ul></article></div></div></section>
-<section id="repositorios"><header><h2>Repositórios</h2><p class="sub">Meus códigos, direto do GitHub.</p></header><div class="body"><p><a class="btn" href="https://github.com/kauanlpx?tab=repositories" target="_blank">Ver todos no GitHub</a></p><p id="msg">Carregando do GitHub…</p><div class="grid" id="repos"></div></div></section>
-<section id="competencias"><header><h2>Competências</h2><p class="sub">O que uso e o que estou estudando.</p></header><div class="body"><div class="grid"><article class="proj"><h3>Bancos de dados</h3><ul class="tags"><li>MySQL</li><li>SQL (DML e DDL)</li><li>Joins</li><li>Modelagem</li><li>Normalização</li><li>Índices</li></ul></article><article class="proj"><h3>Linguagens e boas práticas</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>POO</li><li>Clean Code</li><li>Estruturas de dados</li></ul></article><article class="proj"><h3>APIs e automação</h3><ul class="tags"><li>APIs REST</li><li>HTTP</li><li>JSON</li><li>Postman</li><li>N8N</li><li>Webhooks</li></ul></article><article class="proj"><h3>DevOps e infraestrutura</h3><ul class="tags"><li>Docker</li><li>Git</li><li>GitHub</li><li>Linux</li><li>Servidores</li><li>TCP/IP</li><li>DNS</li><li>Roteamento</li><li>Troubleshooting</li></ul></article><article class="proj"><h3>Estudando agora</h3><ul class="tags"><li>Kubernetes</li><li>Grafana</li><li>Prometheus</li><li>PostgreSQL</li><li>Apache Kafka</li><li>Apache Iceberg</li></ul></article></div><div class="stage"><div class="code"><div class="bar"><button data-k="py" aria-pressed="true">pipeline.py</button><button data-k="sql" aria-pressed="false">consulta.sql</button><button id="run">▶ Executar</button></div><pre id="src"></pre><pre id="out" aria-live="polite"></pre></div>
-</div></div></section>
-<section id="certificados"><header><h2>Certificados</h2><p class="sub">Filtre por área e clique para ampliar.</p></header><div class="body"><div id="f"></div><div class="grid"><button class="cert" data-img="certificados/1.jpg" data-t="Python 3 do básico ao avançado"><img src="certificados/1.jpg" alt="" loading="lazy"><b>Python 3 do básico ao avançado</b><span>Udemy · dez 2026 · 141,5 h</span></button><button class="cert" data-img="certificados/8.jpg" data-t="Programação de Soluções Computacionais"><img src="certificados/8.jpg" alt="" loading="lazy"><b>Programação de Soluções Computacionais</b><span>UNIFACS · dez 2025 · 160 h</span></button><button class="cert" data-img="certificados/9.jpg" data-t="Modelagem de Software"><img src="certificados/9.jpg" alt="" loading="lazy"><b>Modelagem de Software</b><span>UNIFACS · dez 2025 · 160 h</span></button><button class="cert" data-img="certificados/7.jpg" data-t="Kubernetes in Practice"><img src="certificados/7.jpg" alt="" loading="lazy"><b>Kubernetes in Practice</b><span>Bang Ti Lenydoor · dez 2026</span></button><button class="cert" data-img="certificados/5.jpg" data-t="Docker and Kubernetes"><img src="certificados/5.jpg" alt="" loading="lazy"><b>Docker and Kubernetes</b><span>Jefedemia · dez 2026</span></button><button class="cert" data-img="certificados/6.jpg" data-t="Google Cloud Platform"><img src="certificados/6.jpg" alt="" loading="lazy"><b>Google Cloud Platform</b><span>Jefedemia · dez 2026</span></button><button class="cert" data-img="certificados/3.jpg" data-t="Build AI Agents with GitHub Copilot"><img src="certificados/3.jpg" alt="" loading="lazy"><b>Build AI Agents with GitHub Copilot</b><span>LinkedIn Learning · dez 2026</span></button><button class="cert" data-img="certificados/2.jpg" data-t="Microsoft Security Essentials"><img src="certificados/2.jpg" alt="" loading="lazy"><b>Microsoft Security Essentials</b><span>LinkedIn Learning · dez 2026</span></button><button class="cert" data-img="certificados/4.jpg" data-t="Career Skills in Data Analytics"><img src="certificados/4.jpg" alt="" loading="lazy"><b>Career Skills in Data Analytics</b><span>LinkedIn Learning · dez 2026</span></button><button class="cert" data-img="certificados/11.jpg" data-t="Programação Orientada a Objetos"><img src="certificados/11.jpg" alt="" loading="lazy"><b>Programação Orientada a Objetos</b><span>Fundação Bradesco · abr 2026 · 5 h</span></button><button class="cert" data-img="certificados/10.jpg" data-t="Análise de Dados com Power BI"><img src="certificados/10.jpg" alt="" loading="lazy"><b>Análise de Dados com Power BI</b><span>Fundação Bradesco · mai 2026 · 5 h</span></button><button class="cert" data-img="certificados/12.jpg" data-t="Site com HTML, CSS e JavaScript"><img src="certificados/12.jpg" alt="" loading="lazy"><b>Site com HTML, CSS e JavaScript</b><span>Fundação Bradesco · abr 2026 · 2 h</span></button></div></div></section>
-<section id="curriculo"><header><h2>Currículo</h2><p class="sub">Veja, amplie ou baixe.</p></header><div class="body"><div class="cvbox"><div class="scene" id="scene" title="Arraste para girar"><div id="sheet"><img src="cv.png" alt="Currículo de Kauan Lopes" draggable="false"><div class="back">KL<small>Software e Dados</small></div></div></div>
-<div><h3>Meu currículo em 3D</h3><p>Arraste a folha para girar. Para ler com calma, amplie ou baixe o PDF.</p><button class="btn" id="flip">Girar 360°</button><button class="btn alt" id="zoom">Ampliar</button><a class="btn alt" href="curriculo-kauan-lopes.pdf" download>Baixar PDF</a></div></div></div></section>
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Início</a>
+        <a href="#perfil">Sobre</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#formacao">Formação</a>
+        <a href="#repositorios">Repositórios</a>
+        <a href="#competencias">Competências</a>
+        <a href="#certificados">Certificados</a>
+        <a href="#curriculo">Currículo</a>
+        <a href="#contato">Contato</a>
+      </nav>
 
-<section id="contato"><header><h2>Entre em contato</h2><p class="sub">Aberto a oportunidades. Escreva sua mensagem e escolha por onde enviar.</p></header><div class="body"><div class="contact">
-<div class="proj"><label>Seu nome<input id="nm" autocomplete="name"></label><label>Mensagem<textarea id="mg" rows="5"></textarea></label><button class="btn" id="wa">Enviar pelo WhatsApp</button><button class="btn alt" id="em">Enviar por e-mail</button></div>
-<div class="links"><a class="proj" href="https://wa.me/5575988605283" target="_blank"><b>WhatsApp</b>(75) 98860-5283</a><a class="proj" href="mailto:sac.kauanlopes@gmail.com"><b>E-mail</b>sac.kauanlopes@gmail.com</a><a class="proj" href="https://www.linkedin.com/in/kauan-lopes-922348354/" target="_blank"><b>LinkedIn</b>Kauan Lopes</a><a class="proj" href="https://github.com/kauanlpx" target="_blank"><b>GitHub</b>kauanlpx</a></div></div></div></section>
-<footer><div class="foot"><div><b class="logo">Kauan Lopes</b><p>Desenvolvedor de software com foco em backend, automação e dados. Aberto para novas conexões.</p></div>
-<nav aria-label="Rodapé"><b>Navegação</b><a href="#sobre">Início</a><a href="#perfil">Sobre</a><a href="#experiencia">Experiência</a><a href="#repositorios">Repositórios</a><a href="#competencias">Competências</a><a href="#certificados">Certificados</a><a href="#curriculo">Currículo</a></nav>
-<div><b>Contato</b><a href="https://wa.me/5575988605283" target="_blank">(75) 98860-5283</a><a href="mailto:sac.kauanlopes@gmail.com">sac.kauanlopes@gmail.com</a><a href="https://www.linkedin.com/in/kauan-lopes-922348354/" target="_blank">LinkedIn</a><a href="https://github.com/kauanlpx" target="_blank">GitHub</a></div></div>
-<div class="end"><span>© 2026 Kauan Lopes. Todos os direitos reservados.</span><a href="#sobre">Voltar ao topo ↑</a></div></footer></main>
-<dialog id="d"><header><b id="dt"></b><a class="btn alt" id="ext" target="_blank" rel="noopener">Abrir em outra aba</a><button class="btn" onclick="d.close()">Fechar</button></header><div id="view"></div></dialog>
-<script>
-const $=s=>document.querySelector(s),d=$('#d');
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
 
-function open_(t,url,el){$('#dt').textContent=t;$('#ext').href=url;$('#view').replaceChildren(el);d.showModal()}
-d.onclose=()=>$('#view').replaceChildren();
-const make=(tag,props)=>Object.assign(document.createElement(tag),props);
-document.querySelectorAll('.cert').forEach(b=>b.onclick=()=>open_(b.dataset.t,b.dataset.img,make('img',{src:b.dataset.img,alt:b.dataset.t})));
-// Para forçar o link de um projeto no ar: {'nome-do-repositorio':'https://...'}
-const LINKS={};
-fetch('https://api.github.com/users/kauanlpx/repos?sort=updated&per_page=100').then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
-list=list.filter(r=>!r.fork);$('#nr').textContent=list.length;$('#msg').textContent=list.length?'':'Ainda não há repositórios públicos.';
-for(const r of list){const live=LINKS[r.name]||r.homepage||(r.has_pages?'https://kauanlpx.github.io/'+r.name+'/':'');
-const c=make('article',{className:'proj'});c.append(make('h3',{textContent:r.name}),make('p',{textContent:r.description||r.language||'Projeto no GitHub'}));
-const b=make('button',{className:'btn',textContent:live?'Abrir projeto':'Ver detalhes'});
-b.onclick=async()=>{if(live)return open_(r.name,live,make('iframe',{src:live,title:r.name}));
-const p=make('pre',{textContent:'Carregando…'});open_(r.name,r.html_url,p);
-try{const x=await fetch('https://api.github.com/repos/'+r.full_name+'/readme',{headers:{Accept:'application/vnd.github.raw+json'}});p.textContent=x.ok?await x.text():'Este projeto ainda não tem README. Veja o código no GitHub.'}catch(e){p.textContent='Não foi possível carregar. Veja o projeto no GitHub.'}};
-c.append(b,make('a',{href:r.html_url,textContent:'Código',target:'_blank'}));$('#repos').append(c)}
-}).catch(()=>{$('#msg').innerHTML='Não foi possível carregar agora. <a href="https://github.com/kauanlpx?tab=repositories">Ver projetos no GitHub</a>'});
+  <main id="conteudo">
+    <!-- Hero -->
+    <section id="sobre" class="band">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Disponível para oportunidades: júnior e estágio</span>
+            </div>
+            <p class="hero-eyebrow">Desenvolvedor de software · Salvador, BA</p>
+            <h1 class="hero-title">Kauan Lopes</h1>
+            <p class="hero-lead">Movido pela resolução de problemas, busco desenvolver soluções que simplifiquem processos, automatizem tarefas e transformem ideias em tecnologia.</p>
 
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
-const th=make('button',{id:'th',textContent:'🌓',ariaLabel:'Trocar tema'});$('body > nav .w').append(th);
-th.onclick=()=>{const dark=root.dataset.t?root.dataset.t=='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.t=dark?'light':'dark'};
-addEventListener('pointermove',e=>{if(calm)return;root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');
-document.querySelectorAll('.cert,.proj,.job,.code').forEach(c=>c.style.transform='');const c=e.target.closest('.cert,.proj,.job,.code');if(c){const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${(e.clientX-r.left-r.width/2)/25}deg) rotateX(${(r.top+r.height/2-e.clientY)/25}deg)`}});
-function party(){if(calm)return;for(let k=0;k<90;k++){const i=make('i',{className:'c'});i.style.left=Math.random()*100+'vw';i.style.background=['#C9A227','#C9A227','#F5F1E8','#222222'][k%4];document.body.append(i);i.animate([{transform:'none'},{transform:`translate(${Math.random()*200-100}px,105vh) rotate(${Math.random()*900}deg)`}],{duration:1500+Math.random()*1500,easing:'ease-in'}).onfinish=()=>i.remove()}}
-document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',party));
+            <ul class="tags">
+              <li>Cursando ADS na UNIFACS</li>
+              <li>Docker e Kubernetes</li>
+              <li>Grafana e Prometheus</li>
+              <li>PostgreSQL e Kafka</li>
+            </ul>
 
-// código de demonstração
-const D={py:['# demonstração: um mini pipeline de dados\nvendas = [120, None, 340, 90]\nlimpas = [v for v in vendas if v is not None]\nprint("registros:", len(limpas))\nprint("total:", sum(limpas))','registros: 3\ntotal: 550'],
-sql:['-- demonstração: cursos por área\nSELECT area, COUNT(*) AS cursos\nFROM certificados\nGROUP BY area\nORDER BY cursos DESC;','area        | cursos\nprogramação |      5\ndevops      |      3\ndados       |      2']};
-let K='py',timer;
-function type(){clearInterval(timer);$('#out').textContent='';const s=D[K][0];let i=calm?s.length:0;$('#src').textContent=s.slice(0,i);timer=setInterval(()=>{$('#src').textContent=s.slice(0,i+=2);if(i>=s.length)clearInterval(timer)},30)}
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.ariaPressed=String(x==b));type()});
-$('#run').onclick=()=>{clearInterval(timer);$('#src').textContent=D[K][0];$('#out').textContent=D[K][1]};type();
-// globo 3D de tecnologias
-const g=$('#globe'),I='https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/';
-const T=[['Python','python'],['TypeScript','typescript'],['JavaScript','javascript'],['Docker','docker'],['Kubernetes','kubernetes'],['Grafana','grafana'],['Prometheus','prometheus'],['PostgreSQL','postgresql'],['Kafka','apachekafka'],['Git','git'],['Linux','linux'],['Iceberg','']];
-const P=T.map(([n,f],i)=>{const el=make('div',{className:'orb'}),name=make('span',{textContent:n});if(f){const im=make('img',{src:I+f+'/'+f+'-original.svg',alt:'',draggable:false});im.onerror=()=>im.remove();el.append(im)}el.append(name);g.append(el);
-return{el,a:i*2*Math.PI/T.length}});
-let a=0,v=calm?0:.006,tilt=.2,last=null;
-function draw(){const w=g.clientWidth,H=g.clientHeight;for(const p of P){const z=Math.sin(p.a+a),k=.7+.3*(z+1)/2;p.el.style.transform=`translate(-50%,-50%) translate(${Math.cos(p.a+a)*(w/2-40)}px,${H*.2+z*H*tilt}px) scale(${k})`;p.el.style.zIndex=z>0?3:1;p.el.style.opacity=.55+.45*(z+1)/2}}
-g.onpointerdown=e=>{last=[e.clientX,e.clientY];g.setPointerCapture(e.pointerId)};
-g.onpointermove=e=>{if(!last)return;v=(e.clientX-last[0])/-200;a+=v;tilt=Math.max(-.1,Math.min(.27,tilt+(e.clientY-last[1])/600));last=[e.clientX,e.clientY];draw()};
-g.onpointerup=g.onpointercancel=()=>{last=null;if(calm)v=0};
-(function spin(){if(!last){a+=v;if(Math.abs(v)>.006)v*=.96}draw();requestAnimationFrame(spin)})();
-// filtro de certificados
-const F={'Todos':'','Programação':'Python|Programação|HTML|Modelagem','Cloud e DevOps':'Kubernetes|Cloud','Dados':'Data|Dados','IA e segurança':'AI|Security'};
-for(const [n,re] of Object.entries(F)){const b=make('button',{textContent:n,ariaPressed:String(!re)});$('#f').append(b);b.onclick=()=>{document.querySelectorAll('#f button').forEach(x=>x.ariaPressed=String(x==b));document.querySelectorAll('.cert').forEach(c=>c.hidden=!new RegExp(re).test(c.dataset.t))}}
+            <div class="hero-cta">
+              <a class="btn" href="#repositorios">Ver repositórios</a>
+              <a class="btn alt" href="#competencias">Explorar Lab 3D</a>
+              <a class="btn alt" href="curriculo-kauan-lopes.pdf" download>Baixar currículo</a>
+            </div>
+          </div>
 
-// navegação em página única
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('body > nav a').forEach(a=>a.hash=='#'+e.target.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section').forEach(s=>spy.observe(s));
-addEventListener('scroll',()=>$('#bar').style.transform=`scaleX(${scrollY/(root.scrollHeight-innerHeight)})`,{passive:true});
-// entrada animada e contadores
-const seen=new IntersectionObserver(es=>es.forEach((e,i)=>{if(!e.isIntersecting)return;const el=e.target;seen.unobserve(el);el.classList.remove('pre');
-el.animate([{opacity:0,transform:'perspective(900px) translateY(60px) rotateX(-25deg)'},{opacity:1,transform:'none'}],{duration:700,delay:i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
-const b=el.querySelector('[data-n]');if(b){let t=0;const id=setInterval(()=>{t++;b.textContent=Math.round(b.dataset.n*t/30)+(b.dataset.s||'');if(t==30)clearInterval(id)},35)}}),{threshold:.08});
-const reveal=els=>{if(!calm)els.forEach(el=>{el.classList.add('pre');seen.observe(el)})};
-reveal(document.querySelectorAll('h2,.job,.proj,.cert,.stats>div,.stage>*,.hero>*,.cvbox>*'));
-new MutationObserver(m=>reveal(m.flatMap(x=>[...x.addedNodes]))).observe($('#repos'),{childList:true});
-// currículo em 3D
-const sc=$('#scene'),sh=$('#sheet');let ry=-25,rx=8,hold=null,spin=0;
-sc.onpointerdown=e=>{hold=[e.clientX,e.clientY];sc.setPointerCapture(e.pointerId)};
-sc.onpointermove=e=>{if(!hold)return;ry+=(e.clientX-hold[0])*.6;rx=Math.max(-35,Math.min(35,rx-(e.clientY-hold[1])*.3));hold=[e.clientX,e.clientY]};
-sc.onpointerup=sc.onpointercancel=()=>hold=null;
-$('#flip').onclick=()=>spin+=360;
-$('#zoom').onclick=()=>open_('Currículo','curriculo-kauan-lopes.pdf',make('img',{src:'cv.png',alt:'Currículo'}));
-(function float(t=0){if(!hold){const home=Math.round(ry/360)*360+(calm?0:Math.sin(t/1400)*22);ry+=(home-ry)*.04}const step=spin*.07;spin-=step;ry+=step;
-sh.style.transform=`translateY(${calm?0:Math.sin(t/900)*10}px) rotateX(${rx}deg) rotateY(${ry}deg)`;requestAnimationFrame(float)})();
+          <div class="hero-visual">
+            <div class="globe-stage" id="globe" role="region" aria-label="Esfera 3D interativa com tecnologias: arraste para girar ou clique em um nó">
+              <div class="globe-ring r1" aria-hidden="true"></div>
+              <div class="globe-ring r2" aria-hidden="true"></div>
+              <div class="portrait-3d" id="portrait-3d">
+                <div class="portrait-frame">
+                  <img src="foto.jpg" alt="Foto de Kauan Lopes" draggable="false">
+                </div>
+              </div>
+              <div class="globe-hud" id="globe-hud">Arraste para girar a órbita 3D</div>
+            </div>
+          </div>
+        </div>
 
-const msg=()=>`Olá, Kauan!${$('#nm').value?' Sou '+$('#nm').value+'.':''} ${$('#mg').value}`;
-$('#wa').onclick=()=>window.open('https://wa.me/5575988605283?text='+encodeURIComponent(msg()),'_blank');
-$('#em').onclick=()=>location.href='mailto:sac.kauanlopes@gmail.com?subject='+encodeURIComponent('Contato pelo portfólio')+'&body='+encodeURIComponent(msg());
+        <div class="stats-grid">
+          <article class="card-3d stat-card">
+            <strong class="stat-value" data-count="3" data-suffix="+">3+</strong>
+            <span class="stat-label">anos de atuação em TI e suporte</span>
+          </article>
+          <article class="card-3d stat-card">
+            <strong class="stat-value" data-count="12" data-suffix="+">12+</strong>
+            <span class="stat-label">certificados técnicos concluídos</span>
+          </article>
+          <article class="card-3d stat-card">
+            <strong class="stat-value" id="repo-count">…</strong>
+            <span class="stat-label">repositórios públicos no GitHub</span>
+          </article>
+          <article class="card-3d stat-card">
+            <strong class="stat-value">SQL</strong>
+            <span class="stat-label">foco em PostgreSQL e modelagem</span>
+          </article>
+        </div>
+      </div>
+    </section>
 
-const all=make('button',{className:'btn',textContent:'Ver todos os certificados'}),cs=$('#certificados');$('#certificados .body').append(all);
-all.onclick=()=>{const on=cs.classList.toggle('all');all.textContent=on?'Ver menos':'Ver todos os certificados'};
-$('#f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const todos=b.textContent=='Todos';cs.classList.toggle('all',!todos);all.hidden=!todos;all.textContent='Ver todos os certificados'});
-</script></body></html>
+    <!-- Sobre -->
+    <section id="perfil">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Perfil Profissional</span>
+            <h2>Sobre mim</h2>
+            <p class="section-sub">Minha trajetória, base técnica e direção para engenharia de software e dados.</p>
+          </div>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-prose card-3d">
+            <p>Desenvolvedor de software em formação em Análise e Desenvolvimento de Sistemas (UNIFACS), com foco em desenvolvimento e integração de soluções com Python e TypeScript. Tenho conhecimentos em SQL e PostgreSQL (modelagem, consultas, relacionamentos e CRUD), experiência com APIs REST, JSON e Git, além de base sólida em redes, servidores e sistemas operacionais.</p>
+            <p>Atualmente, me aprofundo em Docker, Kubernetes, Grafana, Prometheus, Apache Kafka e Apache Iceberg. Destaco-me pela comunicação clara, pelo bom relacionamento interpessoal e pela capacidade de adaptação em desafios técnicos.</p>
+            <div class="about-location">
+              <span>Salvador, Bahia · Presencial, híbrido ou remoto</span>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="card-3d pillar-card">
+              <div class="pillar-icon" aria-hidden="true">{ }</div>
+              <h3>Desenvolvimento backend</h3>
+              <p>Lógica, orientação a objetos, Clean Code, estruturas de dados e boas práticas.</p>
+            </article>
+            <article class="card-3d pillar-card">
+              <div class="pillar-icon" aria-hidden="true">⇄</div>
+              <h3>APIs e integrações</h3>
+              <p>Criação e consumo de APIs REST, payloads JSON, webhooks e testes com Postman.</p>
+            </article>
+            <article class="card-3d pillar-card">
+              <div class="pillar-icon" aria-hidden="true">◈</div>
+              <h3>Automação e containers</h3>
+              <p>Ambientes padronizados com Docker, scripts Python e fluxos automatizados no N8N.</p>
+            </article>
+            <article class="card-3d pillar-card">
+              <div class="pillar-icon" aria-hidden="true">⬡</div>
+              <h3>Infraestrutura e redes</h3>
+              <p>Topologia, conectividade TCP/IP, DNS, servidores Linux e troubleshooting.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiência -->
+    <section id="experiencia" class="band">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Trajetória</span>
+            <h2>Experiência profissional</h2>
+            <p class="section-sub">Onde apliquei automação, desenvolvimento, infraestrutura e atendimento consultivo.</p>
+          </div>
+        </header>
+
+        <div class="jobs-grid">
+          <article class="card-3d job-card">
+            <div class="job-meta">
+              <span>jan 2025 – fev 2026</span>
+              <span>1 ano e 2 meses</span>
+            </div>
+            <h3>Assistente de desenvolvimento de software</h3>
+            <p class="job-org">Mondelēz International · Meio período</p>
+            <ul class="job-list">
+              <li>Scripts em Python para automação de rotinas e tratamento de dados</li>
+              <li>Fluxos de integração com N8N e APIs REST</li>
+              <li>Ambientes conteinerizados com Docker</li>
+              <li>Git e GitHub: branches, colaboração, diagnóstico e documentação técnica</li>
+            </ul>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Docker</li>
+              <li>N8N</li>
+              <li>Git</li>
+              <li>APIs REST</li>
+            </ul>
+          </article>
+
+          <article class="card-3d job-card">
+            <div class="job-meta">
+              <span>jan 2021 – abr 2023</span>
+              <span>2 anos e 4 meses</span>
+            </div>
+            <h3>Auxiliar de TI e suporte empresarial</h3>
+            <p class="job-org">Oi · Atendimento empresarial · Tempo integral</p>
+            <ul class="job-list">
+              <li>Diagnóstico de incidentes de rede, conectividade e sistemas</li>
+              <li>Troubleshooting de equipamentos e infraestrutura corporativa</li>
+              <li>Gestão de chamados e cumprimento de SLA em Help Desk/ITSM</li>
+              <li>Comunicação consultiva com clientes empresariais</li>
+            </ul>
+            <ul class="tags">
+              <li>Redes</li>
+              <li>Suporte técnico</li>
+              <li>Help Desk</li>
+              <li>SLA</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formação -->
+    <section id="formacao">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Base Acadêmica</span>
+            <h2>Formação e voluntariado</h2>
+            <p class="section-sub">Graduação tecnológica em andamento e atuação comunitária em ciência e tecnologia.</p>
+          </div>
+        </header>
+
+        <div class="jobs-grid">
+          <article class="card-3d job-card">
+            <div class="job-meta">
+              <span>jul 2025 – Em andamento</span>
+              <span>Tecnólogo</span>
+            </div>
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p class="job-org">UNIFACS · Universidade Salvador</p>
+            <ul class="job-list">
+              <li>Estruturas de dados e programação orientada a objetos com Python</li>
+              <li>Modelagem de bancos relacionais, engenharia e arquitetura de software</li>
+              <li>Matemática computacional aplicada e fundamentos tecnológicos</li>
+            </ul>
+            <ul class="tags">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Algoritmos</li>
+              <li>Modelagem</li>
+            </ul>
+          </article>
+
+          <article class="card-3d job-card">
+            <div class="job-meta">
+              <span>Voluntariado</span>
+              <span>Liderança</span>
+            </div>
+            <h3>Grêmio Estudantil: Ciência e Tecnologia</h3>
+            <p class="job-org">Colégio Estadual Santa Cruz</p>
+            <ul class="job-list">
+              <li>Organização de eventos acadêmicos e apoio no uso de ferramentas digitais</li>
+              <li>Incentivo à inovação, liderança e colaboração entre estudantes</li>
+            </ul>
+            <ul class="tags">
+              <li>Liderança</li>
+              <li>Comunicação</li>
+              <li>Inovação</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repositórios -->
+    <section id="repositorios" class="band">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Código Aberto</span>
+            <h2>Repositórios</h2>
+            <p class="section-sub">Projetos carregados diretamente da API pública do GitHub, com leitura de README e visualização integrada.</p>
+          </div>
+          <a class="btn sm" href="https://github.com/kauanlpx?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub ↗</a>
+        </header>
+
+        <div class="repo-controls">
+          <div class="filter-bar" id="repo-filters" aria-label="Filtrar repositórios por linguagem"></div>
+          <span class="repo-stats" id="repo-status">Carregando repositórios do GitHub…</span>
+        </div>
+
+        <div class="cards-grid" id="repos-grid"></div>
+      </div>
+    </section>
+
+    <!-- Competências & Lab 3D -->
+    <section id="competencias">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Stack &amp; Arquitetura</span>
+            <h2>Competências e Lab 3D</h2>
+            <p class="section-sub">Tecnologias consolidadas, stack em aprofundamento e simulação interativa de pipeline de dados em 3D.</p>
+          </div>
+        </header>
+
+        <div class="skills-grid">
+          <article class="card-3d">
+            <h3>Bancos de dados</h3>
+            <ul class="tags">
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>SQL (DML e DDL)</li>
+              <li>Joins</li>
+              <li>Modelagem</li>
+              <li>Normalização</li>
+              <li>Índices</li>
+            </ul>
+          </article>
+          <article class="card-3d">
+            <h3>Linguagens e práticas</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>POO</li>
+              <li>Clean Code</li>
+              <li>Estruturas de dados</li>
+            </ul>
+          </article>
+          <article class="card-3d">
+            <h3>APIs e automação</h3>
+            <ul class="tags">
+              <li>APIs REST</li>
+              <li>HTTP</li>
+              <li>JSON</li>
+              <li>Postman</li>
+              <li>N8N</li>
+              <li>Webhooks</li>
+            </ul>
+          </article>
+          <article class="card-3d">
+            <h3>DevOps e infraestrutura</h3>
+            <ul class="tags">
+              <li>Docker</li>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Linux</li>
+              <li>Servidores</li>
+              <li>TCP/IP</li>
+              <li>DNS</li>
+              <li>Troubleshooting</li>
+            </ul>
+          </article>
+          <article class="card-3d">
+            <h3>Estudando agora</h3>
+            <ul class="tags">
+              <li>Kubernetes</li>
+              <li>Grafana</li>
+              <li>Prometheus</li>
+              <li>Apache Kafka</li>
+              <li>Apache Iceberg</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="lab-stage">
+          <div class="pipeline-panel">
+            <div class="panel-bar">
+              <div class="panel-bar-title">
+                <span class="dot-row" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Arquitetura Data Pipeline 3D</span>
+              </div>
+              <button class="btn sm alt" id="pulse-pipeline" type="button">Pulsar fluxo</button>
+            </div>
+            <canvas id="pipeline-3d" aria-label="Visualização 3D interativa de pipeline de dados: arraste para rotacionar os blocos"></canvas>
+            <div class="pipeline-caption">
+              <span id="pipeline-info">Arraste para girar em 3D · Clique em executar para animar pacotes</span>
+              <span>Ingestão → Docker → SQL → Grafana</span>
+            </div>
+          </div>
+
+          <div class="code-lab">
+            <div class="code-tabs">
+              <button type="button" data-snippet="py" aria-pressed="true">pipeline.py</button>
+              <button type="button" data-snippet="sql" aria-pressed="false">consulta.sql</button>
+              <button type="button" data-snippet="kafka" aria-pressed="false">stream_kafka.py</button>
+              <button class="btn sm" id="run-code" type="button">▶ Executar</button>
+            </div>
+            <pre id="code-src"></pre>
+            <pre id="code-out" aria-live="polite"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificados -->
+    <section id="certificados" class="band">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Qualificações</span>
+            <h2>Certificados</h2>
+            <p class="section-sub">Filtre por trilha técnica e clique em qualquer certificado para ampliar em alta resolução.</p>
+          </div>
+        </header>
+
+        <div class="repo-controls">
+          <div class="filter-bar" id="cert-filters" aria-label="Filtrar certificados por área"></div>
+        </div>
+
+        <div class="cards-grid" id="cert-grid"></div>
+
+        <div class="cert-footer">
+          <button class="btn alt" id="toggle-certs" type="button">Ver todos os certificados (12)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Currículo 3D -->
+    <section id="curriculo">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Documento Interativo</span>
+            <h2>Currículo em 3D</h2>
+            <p class="section-sub">Inspecione o currículo no palco 3D com iluminação dinâmica ou faça o download completo em PDF.</p>
+          </div>
+        </header>
+
+        <div class="cv-grid">
+          <div class="cv-scene" id="cv-scene" title="Arraste a folha para girar em 3D">
+            <div class="cv-sheet" id="cv-sheet">
+              <div class="cv-face cv-front">
+                <img src="cv.png" alt="Currículo de Kauan Lopes dos Santos" draggable="false">
+                <div class="cv-glare" id="cv-glare" aria-hidden="true"></div>
+              </div>
+              <div class="cv-face cv-back">
+                <strong>KL</strong>
+                <span>Software &amp; Dados</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d">
+            <h3>Estúdio de visualização 3D</h3>
+            <p class="section-sub">Arraste a folha para rotacionar nos eixos X e Y. Para leitura detalhada, abra em tela cheia ou baixe o arquivo PDF pronto para impressão.</p>
+            <div class="cv-actions">
+              <button class="btn" id="cv-spin" type="button">Girar 360°</button>
+              <button class="btn alt" id="cv-flip" type="button">Virar verso</button>
+              <button class="btn alt" id="cv-zoom" type="button">Ampliar</button>
+              <a class="btn alt" href="curriculo-kauan-lopes.pdf" download>Baixar PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="band">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="section-kicker">Conexão</span>
+            <h2>Entre em contato</h2>
+            <p class="section-sub">Aberto a oportunidades júnior, estágio e projetos em software e dados. Envie sua mensagem diretamente.</p>
+          </div>
+        </header>
+
+        <div class="contact-grid">
+          <form class="card-3d" id="contact-form" novalidate>
+            <label class="form-field">
+              <span>Seu nome</span>
+              <input id="contact-name" type="text" autocomplete="name" placeholder="Ex.: Ana Silva">
+            </label>
+            <label class="form-field">
+              <span>Mensagem</span>
+              <textarea id="contact-message" rows="5" placeholder="Olá, Kauan! Gostaria de conversar sobre uma oportunidade..."></textarea>
+            </label>
+            <div class="cv-actions">
+              <button class="btn" id="send-whatsapp" type="button">Enviar pelo WhatsApp</button>
+              <button class="btn alt" id="send-email" type="button">Enviar por e-mail</button>
+              <button class="btn alt" id="copy-email" type="button">Copiar e-mail</button>
+            </div>
+          </form>
+
+          <div class="channel-list">
+            <a class="card-3d channel-card" href="https://wa.me/5575988605283" target="_blank" rel="noopener">
+              <div>
+                <strong>WhatsApp</strong>
+                <span>(75) 98860-5283</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="card-3d channel-card" href="mailto:sac.kauanlopes@gmail.com">
+              <div>
+                <strong>E-mail</strong>
+                <span>sac.kauanlopes@gmail.com</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="card-3d channel-card" href="https://www.linkedin.com/in/kauan-lopes-922348354/" target="_blank" rel="noopener">
+              <div>
+                <strong>LinkedIn</strong>
+                <span>Kauan Lopes</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="card-3d channel-card" href="https://github.com/kauanlpx" target="_blank" rel="noopener">
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/kauanlpx</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#sobre">
+            <span class="brand-mark" aria-hidden="true">KL</span>
+            <span>Kauan Lopes</span>
+          </a>
+          <p class="section-sub">Desenvolvedor de software com foco em backend, automação e engenharia de dados. Baseado em Salvador, BA.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <a href="#sobre">Início</a>
+          <a href="#perfil">Sobre</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#formacao">Formação</a>
+          <a href="#repositorios">Repositórios</a>
+          <a href="#competencias">Competências</a>
+          <a href="#certificados">Certificados</a>
+          <a href="#curriculo">Currículo</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <a href="https://wa.me/5575988605283" target="_blank" rel="noopener">(75) 98860-5283</a>
+          <a href="mailto:sac.kauanlopes@gmail.com">sac.kauanlopes@gmail.com</a>
+          <a href="https://www.linkedin.com/in/kauan-lopes-922348354/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/kauanlpx" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Kauan Lopes. Todos os direitos reservados.</span>
+        <a href="#sobre">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="viewer-modal" aria-labelledby="modal-title">
+    <header class="modal-head">
+      <strong id="modal-title">Visualização</strong>
+      <button class="btn sm alt" id="modal-prev" type="button" hidden>← Anterior</button>
+      <button class="btn sm alt" id="modal-next" type="button" hidden>Próximo →</button>
+      <a class="btn sm alt" id="modal-external" target="_blank" rel="noopener">Abrir em outra aba</a>
+      <button class="btn sm" id="modal-close" type="button">Fechar</button>
+    </header>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
