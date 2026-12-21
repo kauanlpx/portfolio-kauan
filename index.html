@@ -93,7 +93,7 @@
           <div class="hero-content">
             <div class="status-badge">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Disponível para oportunidades: júnior e estágio</span>
+              <span>Disponível para estágio e posição júnior</span>
             </div>
             <p class="hero-eyebrow">Desenvolvedor de software · Salvador, BA</p>
             <h1 class="hero-title">Kauan Lopes</h1>
@@ -133,8 +133,8 @@
             <span class="stat-label">anos de atuação em TI e suporte</span>
           </article>
           <article class="card-3d stat-card">
-            <strong class="stat-value" data-count="12" data-suffix="+">12+</strong>
-            <span class="stat-label">certificados técnicos concluídos</span>
+            <strong class="stat-value" id="cert-count" data-count="15" data-suffix="">15</strong>
+            <span class="stat-label" id="cert-hours-label">certificados · 813h+ comprovadas</span>
           </article>
           <article class="card-3d stat-card">
             <strong class="stat-value" id="repo-count">…</strong>
@@ -274,7 +274,7 @@
             <ul class="job-list">
               <li>Estruturas de dados e programação orientada a objetos com Python</li>
               <li>Modelagem de bancos relacionais, engenharia e arquitetura de software</li>
-              <li>Matemática computacional aplicada e fundamentos tecnológicos</li>
+              <li>Certificações intermediárias em Exploração Tecnológica e Cultura Digital e Matemática Aplicada à Computação</li>
             </ul>
             <ul class="tags">
               <li>Python</li>
@@ -342,9 +342,10 @@
             <h3>Bancos de dados</h3>
             <ul class="tags">
               <li>PostgreSQL</li>
+              <li>Oracle PL/SQL</li>
               <li>MySQL</li>
               <li>SQL (DML e DDL)</li>
-              <li>Joins</li>
+              <li>Procedures &amp; Triggers</li>
               <li>Modelagem</li>
               <li>Normalização</li>
               <li>Índices</li>
@@ -445,7 +446,7 @@
         <div class="cards-grid" id="cert-grid"></div>
 
         <div class="cert-footer">
-          <button class="btn alt" id="toggle-certs" type="button">Ver todos os certificados (12)</button>
+          <button class="btn alt" id="toggle-certs" type="button">Ver todos os certificados (15)</button>
         </div>
       </div>
     </section>
@@ -596,10 +597,12 @@
       <strong id="modal-title">Visualização</strong>
       <button class="btn sm alt" id="modal-prev" type="button" hidden>← Anterior</button>
       <button class="btn sm alt" id="modal-next" type="button" hidden>Próximo →</button>
+      <a class="btn sm alt" id="modal-verify" target="_blank" rel="noopener" hidden>Validar autenticidade ↗</a>
       <a class="btn sm alt" id="modal-external" target="_blank" rel="noopener">Abrir em outra aba</a>
       <button class="btn sm" id="modal-close" type="button">Fechar</button>
     </header>
     <div id="modal-body"></div>
+    <footer class="modal-foot" id="modal-foot" hidden></footer>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>

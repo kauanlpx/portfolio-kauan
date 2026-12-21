@@ -73,7 +73,7 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px -6px var(--gold-glow);
+  box-shadow: 0 6px 18px -6px var(--gold-glow);
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s, filter 0.2s;
 }
 .btn:hover {
@@ -655,13 +655,53 @@
 .cert-card:hover .cert-thumb img {
   transform: scale(1.04);
 }
+.cert-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+}
+:root[data-theme="light"] .cert-issuer {
+  color: var(--gold);
+}
+.cert-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cert-badge-verified {
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--success);
+}
+.cert-badge-new {
+  border: 1px solid var(--line);
+  background: var(--gold-dim);
+  color: var(--gold-bright);
+}
+:root[data-theme="light"] .cert-badge-new {
+  color: var(--gold);
+}
 .cert-card strong {
   display: block;
   font-size: 1rem;
   line-height: 1.3;
   margin-bottom: 4px;
 }
-.cert-card span {
+.cert-card > span {
   font-size: 0.86rem;
   color: var(--mute);
 }
@@ -874,6 +914,22 @@ dialog#viewer-modal::backdrop {
   font-size: 0.9rem;
   line-height: 1.65;
   white-space: pre-wrap;
+}
+.modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line-subtle);
+  background: var(--card-solid);
+  color: var(--mute);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+#modal-verify {
+  border-color: rgba(74, 222, 128, 0.45);
+  color: var(--success);
+}
+#modal-verify:hover {
+  background: rgba(74, 222, 128, 0.12);
+  border-color: var(--success);
 }
 
 /* Toast Notification */

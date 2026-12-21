@@ -61,7 +61,7 @@ body::before {
   transform-origin: 0 50%;
   transform: scaleX(0);
   z-index: 100;
-  box-shadow: 0 0 12px var(--gold-glow);
+  box-shadow: 0 0 6px var(--gold-dim);
 }
 
 /* Skip link */
@@ -149,17 +149,6 @@ a {
   opacity: 1;
   transform: none;
   transition: opacity 0.65s var(--ease-out), transform 0.75s var(--ease-out);
-}
-
-/* Confetti Particle */
-.confetti-piece {
-  position: fixed;
-  width: 9px;
-  height: 14px;
-  top: -20px;
-  z-index: 250;
-  pointer-events: none;
-  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

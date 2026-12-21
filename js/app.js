@@ -143,16 +143,26 @@
   const modal = $("#viewer-modal");
   const modalTitle = $("#modal-title");
   const modalBody = $("#modal-body");
+  const modalFoot = $("#modal-foot");
+  const modalVerify = $("#modal-verify");
   const modalExternal = $("#modal-external");
   const modalPrev = $("#modal-prev");
   const modalNext = $("#modal-next");
   let galleryContext = null;
 
-  function openModal({ title, externalUrl, contentEl, gallery = null }) {
+  function openModal({ title, externalUrl, verifyUrl = "", caption = "", contentEl, gallery = null }) {
     if (!modal) return;
     modalTitle.textContent = title;
     modalExternal.href = externalUrl || "#";
     modalExternal.hidden = !externalUrl;
+    if (modalVerify) {
+      modalVerify.href = verifyUrl || "#";
+      modalVerify.hidden = !verifyUrl;
+    }
+    if (modalFoot) {
+      modalFoot.textContent = caption;
+      modalFoot.hidden = !caption;
+    }
     modalBody.replaceChildren(contentEl);
     galleryContext = gallery;
 
@@ -171,9 +181,12 @@
     const img = document.createElement("img");
     img.src = item.img;
     img.alt = item.title;
+    const caption = [item.meta, item.summary].filter(Boolean).join(" — ");
     openModal({
       title: item.title,
       externalUrl: item.img,
+      verifyUrl: item.verifyUrl || "",
+      caption,
       contentEl: img,
       gallery: { items, index: nextIndex }
     });
@@ -185,6 +198,8 @@
     modalNext?.addEventListener("click", () => stepGallery(1));
     modal.addEventListener("close", () => {
       modalBody.replaceChildren();
+      if (modalFoot) modalFoot.hidden = true;
+      if (modalVerify) modalVerify.hidden = true;
       galleryContext = null;
     });
     modal.addEventListener("keydown", (e) => {
@@ -387,6 +402,22 @@
     const toggleBtn = $("#toggle-certs");
     if (!section || !grid || !filters) return;
 
+    const countEl = $("#cert-count");
+    const hoursLabelEl = $("#cert-hours-label");
+    const totalHours = Math.floor(
+      DATA.certificates.reduce((sum, c) => sum + (Number(c.hours) || 0), 0)
+    );
+    if (countEl) {
+      countEl.dataset.count = String(DATA.certificates.length);
+      countEl.textContent = String(DATA.certificates.length);
+    }
+    if (hoursLabelEl && totalHours > 0) {
+      hoursLabelEl.textContent = `certificados · ${totalHours}h+ comprovadas`;
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = `Ver todos os certificados (${DATA.certificates.length})`;
+    }
+
     let activeCat = "all";
 
     const getVisibleCerts = () =>
@@ -406,21 +437,43 @@
       img.loading = "lazy";
       thumb.appendChild(img);
 
+      const metaRow = document.createElement("div");
+      metaRow.className = "cert-meta-row";
+      const issuer = document.createElement("span");
+      issuer.className = "cert-issuer";
+      issuer.textContent = cert.issuer || "Certificação";
+      metaRow.appendChild(issuer);
+
+      if (cert.verifyUrl) {
+        const verified = document.createElement("span");
+        verified.className = "cert-badge cert-badge-verified";
+        verified.textContent = "Verificável";
+        metaRow.appendChild(verified);
+      } else if (cert.isNew) {
+        const badge = document.createElement("span");
+        badge.className = "cert-badge cert-badge-new";
+        badge.textContent = "Novo";
+        metaRow.appendChild(badge);
+      }
+
       const title = document.createElement("strong");
       title.textContent = cert.title;
       const meta = document.createElement("span");
       meta.textContent = cert.meta;
 
-      btn.append(thumb, title, meta);
+      btn.append(thumb, metaRow, title, meta);
       btn.addEventListener("click", () => {
         const visible = getVisibleCerts();
         const index = visible.findIndex((item) => item.img === cert.img);
         const fullImg = document.createElement("img");
         fullImg.src = cert.img;
         fullImg.alt = cert.title;
+        const caption = [cert.meta, cert.summary].filter(Boolean).join(" — ");
         openModal({
           title: cert.title,
           externalUrl: cert.img,
+          verifyUrl: cert.verifyUrl || "",
+          caption,
           contentEl: fullImg,
           gallery: { items: visible, index: Math.max(0, index) }
         });
@@ -474,32 +527,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     CV Modal Zoom + Confetti Celebration on PDF Download
+     CV Modal Zoom & Download Notification
      ------------------------------------------------------------------------ */
-  function launchConfetti() {
-    if (prefersReducedMotion) return;
-    const colors = ["#e7c65a", "#c9a227", "#f5f1e8", "#4ade80"];
-    for (let i = 0; i < 65; i++) {
-      const piece = document.createElement("i");
-      piece.className = "confetti-piece";
-      piece.style.left = `${Math.random() * 100}vw`;
-      piece.style.background = colors[i % colors.length];
-      document.body.appendChild(piece);
-      piece
-        .animate(
-          [
-            { transform: "translate3d(0,0,0) rotate(0deg)", opacity: 1 },
-            {
-              transform: `translate3d(${Math.random() * 180 - 90}px, 105vh, 0) rotate(${Math.random() * 720}deg)`,
-              opacity: 0.7
-            }
-          ],
-          { duration: 1400 + Math.random() * 1200, easing: "cubic-bezier(.2,.7,.3,1)" }
-        )
-        .onfinish = () => piece.remove();
-    }
-  }
-
   function initCVActions() {
     $("#cv-zoom")?.addEventListener("click", () => {
       const img = document.createElement("img");
@@ -508,13 +537,13 @@
       openModal({
         title: "Currículo — Kauan Lopes dos Santos",
         externalUrl: "curriculo-kauan-lopes.pdf",
+        caption: "Versão completa disponível para download em PDF.",
         contentEl: img
       });
     });
 
     $$("a[download]").forEach((link) => {
       link.addEventListener("click", () => {
-        launchConfetti();
         showToast("Download do currículo iniciado!");
       });
     });
