@@ -2,16 +2,11 @@
    3D Engines: WebGL Backdrop, 3D Tech Sphere, 3D Data Pipeline, 3D Cards & CV
    ========================================================================== */
 (function () {
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pointer = { nx: 0, ny: 0 };
+  const pointer = { nx: 0, ny: 0, sx: 0, sy: 0 };
 
   window.addEventListener("pointermove", (e) => {
-    pointer.nx = (e.clientX / window.innerWidth) * 2 - 1;
-    pointer.ny = (e.clientY / window.innerHeight) * 2 - 1;
-    if (!prefersReducedMotion) {
-      document.documentElement.style.setProperty("--mx", e.clientX + "px");
-      document.documentElement.style.setProperty("--my", e.clientY + "px");
-    }
+    pointer.nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+    pointer.ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
   }, { passive: true });
 
   /* ------------------------------------------------------------------------
@@ -33,7 +28,7 @@
 
     if (window.THREE) {
       try {
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight, false);
 
@@ -107,7 +102,7 @@
           const t = clock.getElapsedTime();
           const scrollRatio = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
-          if (!prefersReducedMotion) {
+          if (!document.hidden) {
             wireMesh.rotation.y = t * 0.12 + scrollRatio * 2.2;
             wireMesh.rotation.x = t * 0.08;
             innerMesh.rotation.y = -t * 0.2;
@@ -118,7 +113,7 @@
             group.position.y += (-pointer.ny * 0.45 - group.position.y) * 0.04;
           }
           renderer.render(scene, camera);
-          if (!prefersReducedMotion) requestAnimationFrame(renderLoop);
+          requestAnimationFrame(renderLoop);
         }
         renderLoop();
         return;
@@ -153,7 +148,7 @@
       ctx.clearRect(0, 0, w, h);
       const isLight = document.documentElement.dataset.theme === "light";
       const rgb = isLight ? "176, 133, 21" : "231, 198, 90";
-      angle += prefersReducedMotion ? 0 : 0.0025;
+      angle += 0.0025;
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
 
@@ -169,7 +164,7 @@
         ctx.arc(sx, sy, Math.max(1.2, scale * 0.055), 0, Math.PI * 2);
         ctx.fill();
       }
-      if (!prefersReducedMotion) requestAnimationFrame(drawFallback);
+      requestAnimationFrame(drawFallback);
     }
     drawFallback();
   }
@@ -236,7 +231,7 @@
 
     let yaw = 0.4;
     let pitch = 0.22;
-    let vYaw = prefersReducedMotion ? 0 : 0.0045;
+    let vYaw = 0.0045;
     let vPitch = 0;
     let dragging = null;
 
@@ -259,10 +254,6 @@
 
     const release = () => {
       dragging = null;
-      if (prefersReducedMotion) {
-        vYaw = 0;
-        vPitch = 0;
-      }
     };
     stage.addEventListener("pointerup", release);
     stage.addEventListener("pointercancel", release);
@@ -273,12 +264,15 @@
       const rx = Math.min(w * 0.39, 205);
       const ry = Math.min(h * 0.36, 175);
 
+      pointer.sx += (pointer.nx - pointer.sx) * 0.08;
+      pointer.sy += (pointer.ny - pointer.sy) * 0.08;
+
       if (!dragging) {
         yaw += vYaw;
         pitch += vPitch;
         if (Math.abs(vYaw) > 0.0045) vYaw *= 0.95;
         vPitch *= 0.9;
-        if (!prefersReducedMotion && Math.abs(vYaw) < 0.0045) vYaw = 0.0045;
+        if (Math.abs(vYaw) < 0.0045) vYaw = 0.0045;
       }
 
       const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
@@ -298,13 +292,16 @@
         const py = y2 * ry;
 
         n.el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        n.el.style.zIndex = z2 > 0.08 ? "6" : "2";
+        const nextZ = z2 > 0.08 ? "6" : "2";
+        if (n._z !== nextZ) {
+          n._z = nextZ;
+          n.el.style.zIndex = nextZ;
+        }
         n.el.style.opacity = (0.35 + depth * 0.65).toFixed(2);
-        n.el.style.filter = z2 < -0.25 ? "blur(0.8px)" : "none";
       }
 
-      if (portrait && !prefersReducedMotion) {
-        portrait.style.transform = `translate(-50%, -50%) rotateY(${(pointer.nx * 9).toFixed(1)}deg) rotateX(${(-pointer.ny * 9).toFixed(1)}deg)`;
+      if (portrait) {
+        portrait.style.transform = `translate(-50%, -50%) rotateY(${(pointer.sx * 9).toFixed(1)}deg) rotateX(${(-pointer.sy * 9).toFixed(1)}deg)`;
       }
 
       requestAnimationFrame(renderSphere);
@@ -323,10 +320,10 @@
     if (!ctx) return;
 
     const stages = [
-      { id: "ingest", label: "API / Kafka", sub: "Ingestão", pos: [-2.7, 0.35, 0], color: "#e7c65a" },
-      { id: "process", label: "Python / Docker", sub: "Transformação", pos: [-0.9, -0.35, 0.45], color: "#c9a227" },
-      { id: "store", label: "PostgreSQL / Iceberg", sub: "Storage", pos: [0.9, 0.35, -0.45], color: "#e7c65a" },
-      { id: "obs", label: "Prometheus / Grafana", sub: "Observabilidade", pos: [2.7, -0.35, 0], color: "#4ade80" }
+      { id: "ingest", label: "API / Kafka", sub: "Ingestão", pos: [-2.85, 0.42, 0], labelDir: 1, color: "#e7c65a" },
+      { id: "process", label: "Python / Docker", sub: "Transformação", pos: [-0.95, -0.42, 0.45], labelDir: -1, color: "#c9a227" },
+      { id: "store", label: "PostgreSQL / Iceberg", sub: "Storage", pos: [0.95, 0.42, -0.45], labelDir: 1, color: "#e7c65a" },
+      { id: "obs", label: "Prometheus / Grafana", sub: "Observabilidade", pos: [2.85, -0.42, 0], labelDir: -1, color: "#4ade80" }
     ];
 
     const cubeVerts = [
@@ -400,7 +397,8 @@
       const z2 = y * sx + z1 * cx;
 
       const dist = 8.5;
-      const scale = Math.min(w, h) * 0.85 / Math.max(2, dist + z2);
+      const spread = Math.max(Math.min(w, h) * 0.85, Math.min(w * 0.62, 370));
+      const scale = spread / Math.max(2, dist + z2);
       return {
         x: w * 0.5 + x1 * scale,
         y: h * 0.48 + y2 * scale,
@@ -414,7 +412,7 @@
       const h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
 
-      if (!drag && !prefersReducedMotion) {
+      if (!drag) {
         rotY += 0.0035;
       }
       if (burstTimer > 0) burstTimer--;
@@ -440,7 +438,7 @@
       // Update & draw 3D data packets
       for (let i = packets.length - 1; i >= 0; i--) {
         const p = packets[i];
-        p.t += prefersReducedMotion ? 0 : p.speed;
+        p.t += p.speed;
         if (p.t >= 1) {
           if (packets.length > 3) {
             packets.splice(i, 1);
@@ -498,7 +496,8 @@
           ctx.stroke();
         }
 
-        const c = project(stage.pos[0], stage.pos[1] + 0.82, stage.pos[2], w, h);
+        const labelYOffset = stage.labelDir > 0 ? 0.84 : -0.96;
+        const c = project(stage.pos[0], stage.pos[1] + labelYOffset, stage.pos[2], w, h);
         ctx.textAlign = "center";
         ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
         ctx.fillStyle = labelColor;
@@ -517,34 +516,38 @@
      4. Dynamic 3D Card Tilt & Specular Spotlight
      ------------------------------------------------------------------------ */
   function initCardTilt3D() {
-    if (prefersReducedMotion) return;
     let activeCard = null;
+
+    const resetActive = () => {
+      if (!activeCard) return;
+      activeCard.classList.remove("is-tilting");
+      activeCard.style.transform = "";
+      activeCard = null;
+    };
 
     document.addEventListener("pointermove", (e) => {
       const card = e.target.closest(".card-3d");
       if (activeCard && activeCard !== card) {
+        activeCard.classList.remove("is-tilting");
         activeCard.style.transform = "";
       }
       activeCard = card;
-      if (!card) return;
+      if (!card || card.classList.contains("reveal-target")) return;
 
+      card.classList.add("is-tilting");
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const rx = ((rect.height / 2 - y) / rect.height) * 8;
-      const ry = ((x - rect.width / 2) / rect.width) * 8;
+      const rx = ((rect.height / 2 - y) / Math.max(1, rect.height)) * 7;
+      const ry = ((x - rect.width / 2) / Math.max(1, rect.width)) * 7;
 
-      card.style.setProperty("--gx", `${x}px`);
-      card.style.setProperty("--gy", `${y}px`);
+      card.style.setProperty("--gx", `${x.toFixed(0)}px`);
+      card.style.setProperty("--gy", `${y.toFixed(0)}px`);
       card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-    });
+    }, { passive: true });
 
-    document.addEventListener("pointerleave", () => {
-      if (activeCard) {
-        activeCard.style.transform = "";
-        activeCard = null;
-      }
-    });
+    document.addEventListener("pointerleave", resetActive);
+    window.addEventListener("scroll", resetActive, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -592,7 +595,7 @@
 
     function animateCV(time = 0) {
       if (!hold) {
-        const baseTarget = (targetBack ? 180 : 0) + (prefersReducedMotion ? 0 : Math.sin(time / 1500) * 14);
+        const baseTarget = (targetBack ? 180 : 0) + Math.sin(time / 1500) * 14;
         const nearestTurn = Math.round((ry - baseTarget) / 360) * 360 + baseTarget;
         ry += (nearestTurn - ry) * 0.045;
         rx += (6 - rx) * 0.04;
@@ -604,7 +607,7 @@
         ry += step;
       }
 
-      const floatY = prefersReducedMotion ? 0 : Math.sin(time / 950) * 9;
+      const floatY = Math.sin(time / 950) * 9;
       sheet.style.transform = `translateY(${floatY.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
 
       if (glare) {

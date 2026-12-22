@@ -111,9 +111,20 @@
   border-radius: var(--radius-md);
   padding: 24px;
   box-shadow: var(--shadow-card);
-  transform-style: preserve-3d;
-  transition: transform 0.22s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
+  transition: opacity 0.65s var(--ease-out), transform 0.38s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
   overflow: hidden;
+}
+.card-3d.reveal-target {
+  opacity: 0;
+  transform: perspective(900px) translateY(36px) rotateX(-12deg);
+}
+.card-3d.reveal-visible {
+  opacity: 1;
+  transition: opacity 0.65s var(--ease-out), transform 0.75s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
+}
+.card-3d.is-tilting {
+  transition: transform 0.08s linear, border-color 0.2s, box-shadow 0.2s;
+  will-change: transform;
 }
 
 .card-3d::before {
@@ -137,10 +148,6 @@
 }
 .card-3d:hover::before {
   opacity: 1;
-}
-
-.card-3d .z-lift {
-  transform: translateZ(16px);
 }
 
 /* Hero 3D Visual Stage (Orbital Tech Sphere + 3D Portrait Medallion) */

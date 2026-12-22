@@ -3,7 +3,6 @@
    ========================================================================== */
 (function () {
   const DATA = window.PORTFOLIO_DATA;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -103,9 +102,14 @@
           if (!entry.isIntersecting) return;
           const el = entry.target;
           revealObserver.unobserve(el);
-          el.style.transitionDelay = `${Math.min(idx * 55, 240)}ms`;
+          const delay = Math.min(idx * 55, 240);
+          el.style.transitionDelay = `${delay}ms`;
           el.classList.remove("reveal-target");
           el.classList.add("reveal-visible");
+          setTimeout(() => {
+            el.style.transitionDelay = "";
+            el.style.willChange = "";
+          }, delay + 800);
 
           const counter = el.querySelector("[data-count]");
           if (counter && !counter.dataset.animated) {
@@ -121,14 +125,19 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.02, rootMargin: "0px 0px -24px 0px" }
     );
 
     window.observeReveals = (elements) => {
-      if (prefersReducedMotion) return;
       elements.forEach((el) => {
-        el.classList.add("reveal-target");
-        revealObserver.observe(el);
+        if (!el.classList.contains("reveal-visible")) {
+          el.classList.add("reveal-target");
+        }
+      });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          elements.forEach((el) => revealObserver.observe(el));
+        });
       });
     };
 
@@ -392,7 +401,7 @@
       clearInterval(typeTimer);
       outEl.textContent = "";
       const text = DATA.snippets[currentKey].code;
-      let idx = prefersReducedMotion ? text.length : 0;
+      let idx = 0;
       srcEl.textContent = text.slice(0, idx);
       if (idx >= text.length) return;
 

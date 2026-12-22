@@ -148,25 +148,10 @@ a {
 .reveal-target {
   opacity: 0;
   transform: perspective(900px) translateY(36px) rotateX(-12deg);
+  will-change: opacity, transform;
 }
 .reveal-visible {
   opacity: 1;
   transform: none;
   transition: opacity 0.65s var(--ease-out), transform 0.75s var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal-target {
-    opacity: 1;
-    transform: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
 }
