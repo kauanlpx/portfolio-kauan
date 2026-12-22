@@ -224,39 +224,16 @@
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const raw = await res.json();
-      const repos = raw.filter((r) => !r.fork);
+      const repos = raw.filter((r) => !r.fork && r.size > 0 && r.name !== DATA.githubUser);
 
       if (countEl) countEl.textContent = String(repos.length);
       status.textContent = repos.length
         ? `${repos.length} repositórios públicos carregados`
         : "Ainda não há repositórios públicos.";
 
-      const CUSTOM_PREVIEWS_KEY = "kl-project-previews";
-      const loadCustomPreviews = () => {
-        try {
-          return JSON.parse(localStorage.getItem(CUSTOM_PREVIEWS_KEY) || "{}");
-        } catch {
-          return {};
-        }
-      };
-      const saveCustomPreview = (repoName, dataUrl) => {
-        const current = loadCustomPreviews();
-        current[repoName] = dataUrl;
-        try {
-          localStorage.setItem(CUSTOM_PREVIEWS_KEY, JSON.stringify(current));
-        } catch {
-          showToast("Imagem carregada na sessão (arquivo grande para cache local).");
-        }
-      };
-
-      const getPreviewSrc = (repo) => {
-        const custom = loadCustomPreviews();
-        return (
-          custom[repo.name] ||
-          (DATA.projectPreviews && DATA.projectPreviews[repo.name]) ||
-          `https://opengraph.githubassets.com/1/${DATA.githubUser}/${repo.name}`
-        );
-      };
+      const getPreviewSrc = (repo) =>
+        (DATA.projectPreviews && DATA.projectPreviews[repo.name]) ||
+        `https://opengraph.githubassets.com/1/${DATA.githubUser}/${repo.name}`;
 
       const langs = ["Todos", ...new Set(repos.map((r) => r.language).filter(Boolean))];
       let activeLang = "Todos";
@@ -275,14 +252,21 @@
           card.className = "card-3d repo-card";
 
           const previewSrc = getPreviewSrc(repo);
-          const thumbWrap = document.createElement("div");
+          const thumbWrap = document.createElement("button");
+          thumbWrap.type = "button";
           thumbWrap.className = "repo-thumb";
+          thumbWrap.setAttribute("aria-label", `Ampliar foto do projeto ${repo.name}`);
 
           const thumbImg = document.createElement("img");
           thumbImg.src = previewSrc;
           thumbImg.alt = `Prévia visual do projeto ${repo.name}`;
           thumbImg.loading = "lazy";
-          thumbImg.addEventListener("click", () => {
+
+          const zoomBadge = document.createElement("span");
+          zoomBadge.className = "repo-thumb-overlay";
+          zoomBadge.textContent = "Ampliar foto";
+
+          thumbWrap.addEventListener("click", () => {
             const fullImg = document.createElement("img");
             fullImg.src = thumbImg.src;
             fullImg.alt = repo.name;
@@ -294,38 +278,7 @@
             });
           });
 
-          const zoomBadge = document.createElement("span");
-          zoomBadge.className = "repo-thumb-overlay";
-          zoomBadge.textContent = "Ampliar foto";
-
-          const fileInput = document.createElement("input");
-          fileInput.type = "file";
-          fileInput.accept = "image/*";
-          fileInput.hidden = true;
-          fileInput.addEventListener("change", () => {
-            const file = fileInput.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              if (typeof reader.result === "string") {
-                thumbImg.src = reader.result;
-                saveCustomPreview(repo.name, reader.result);
-                showToast(`Foto de ${repo.name} atualizada neste navegador!`);
-              }
-            };
-            reader.readAsDataURL(file);
-          });
-
-          const uploadBtn = document.createElement("button");
-          uploadBtn.type = "button";
-          uploadBtn.className = "repo-upload-btn";
-          uploadBtn.textContent = "Trocar foto";
-          uploadBtn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            fileInput.click();
-          });
-
-          thumbWrap.append(thumbImg, zoomBadge, uploadBtn, fileInput);
+          thumbWrap.append(thumbImg, zoomBadge);
 
           const head = document.createElement("div");
           head.className = "repo-head";

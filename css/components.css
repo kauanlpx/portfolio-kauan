@@ -484,29 +484,6 @@
   font-weight: 600;
   backdrop-filter: blur(6px);
 }
-.repo-upload-btn {
-  position: absolute;
-  inset: auto auto 8px 8px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(11, 12, 16, 0.82);
-  border: 1px solid var(--line-subtle);
-  color: #f5f1e8;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s, border-color 0.2s;
-  backdrop-filter: blur(6px);
-}
-.repo-card:hover .repo-upload-btn,
-.repo-upload-btn:focus-visible {
-  opacity: 1;
-}
-.repo-upload-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold-bright);
-}
 .repo-head {
   display: flex;
   align-items: flex-start;

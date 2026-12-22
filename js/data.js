@@ -16,7 +16,8 @@ window.PORTFOLIO_DATA = {
     "projeto-html-css": "projetos/projeto-html-css.png",
     "projeto-Site-cardapiointerativo": "projetos/projeto-Site-cardapiointerativo.png",
     "projeto-sitedimensionado-eletrodex": "projetos/projeto-sitedimensionado-eletrodex.png",
-    "projetoreal-empresa-gn-producoes": "projetos/projetoreal-empresa-gn-producoes.png"
+    "projetoreal-empresa-gn-producoes": "projetos/projetoreal-empresa-gn-producoes.png",
+    "projetoreal-gestaodeempresareal-html-api-python-css-javascript": "projetos/projetoreal-gestaodeempresareal-html-api-python-css-javascript.png"
   },
   contact: {
     whatsappNumber: "5575988605283",
