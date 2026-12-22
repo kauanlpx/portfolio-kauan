@@ -4,7 +4,19 @@
 window.PORTFOLIO_DATA = {
   githubUser: "kauanlpx",
   liveLinks: {
-    // Exemplo: "nome-do-repo": "https://exemplo.com"
+    "portfolio-kauan": "https://kauantech.netlify.app/"
+  },
+  projectPreviews: {
+    "IndustrialGuard": "projetos/IndustrialGuard.png",
+    "sentinel": "projetos/sentinel.png",
+    "pizzaria-do-detinho": "projetos/pizzaria-do-detinho.png",
+    "portfolio-kauan": "projetos/portfolio-kauan.png",
+    "projeto-monitoramento": "projetos/projeto-monitoramento.png",
+    "projeto-landing.page": "projetos/projeto-landing.page.png",
+    "projeto-html-css": "projetos/projeto-html-css.png",
+    "projeto-Site-cardapiointerativo": "projetos/projeto-Site-cardapiointerativo.png",
+    "projeto-sitedimensionado-eletrodex": "projetos/projeto-sitedimensionado-eletrodex.png",
+    "projetoreal-empresa-gn-producoes": "projetos/projetoreal-empresa-gn-producoes.png"
   },
   contact: {
     whatsappNumber: "5575988605283",
